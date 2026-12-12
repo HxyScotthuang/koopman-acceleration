@@ -57,6 +57,21 @@ Key flags: `--safeguard` (choose the horizon on held-out training batches), `--p
 Each 5,000-step run (2.6B tokens) takes roughly 1-2 hours on 8 A100/H100 GPUs. Metrics: final validation loss, and backprop
 steps and wall-clock time (including Koopman overhead) to reach the tuned AdamW run's final validation loss.
 
+## GPU runs (noether cluster): changes to scripts and settings
+
+No experiment logic was changed. Changes made to run on this cluster (4x A10 24 GB per node; no 8-GPU nodes):
+
+- `exp1_repro/slurm_array.sh`, `exp2_gpt2/slurm_gpt2.sh`: partition/account/QoS and conda env lines; `PYTHONNOUSERSITE=1`
+  so packages in `~/.local` do not shadow the env. exp1 jobs use QoS `short` (3 h limit, was 6 h).
+- `exp2_gpt2/run_grid.sh`: optional second argument selects one run of a stage (`bash run_grid.sh A 2`), so each run is
+  its own SLURM job (`for i in 1 2 3 4; do sbatch slurm_gpt2.sh A $i; done`); `GPT2_EXTRA` appends arguments to every run.
+- exp2 runs on 4 A10 GPUs instead of 8 A100/H100: `--micro-batch 8` (32 does not fit in 24 GB; the optimiser step is still
+  524,288 tokens, through 16 accumulation steps), and `--eval-batches 160 --safeguard-batches 64`, because these counts
+  are per rank: this keeps the validation set at 10,240 sequences and the safeguard set at 2,048 sequences, the sizes of
+  the 8 x 32 design. All stage A and stage B runs use these settings.
+- Note for GPU vs CPU comparisons: the official exp1 code trains with bf16 autocast on CUDA (`use_amp=True` in
+  `src/train.py`); the CPU results were fp32.
+
 ## CPU results so far
 
 See `results_cpu/README.md`.
