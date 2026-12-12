@@ -1,0 +1,36 @@
+
+mnist / fcnet / adam
+  run              n  reached  TTB step red.  TTB time red.  best acc final acc   jumps
+  plain_paper      5    5/5             0.0%           0.0%     95.28     94.90   0/0  
+  koopman_paper    5    2/5           -26.7%         -35.8%     95.24     95.13   3/10 
+  shared_paper     5    2/5           -18.3%          -7.6%     95.26     95.14   1/10 
+  koopman_old      5    3/5            40.0%          36.5%     95.25     95.19   1/10 
+  lrdrop_old       5    3/5            40.0%          37.1%     95.25     95.19   0/0  
+  shared_old       5    3/5            40.0%          29.4%     95.25     95.19   2/10 
+
+mnist / fcnet / adamw
+  run              n  reached  TTB step red.  TTB time red.  best acc final acc   jumps
+  plain_paper      5    5/5             0.0%           0.0%     95.25     94.77   0/0  
+  koopman_paper    5    2/5            14.8%          19.9%     95.34     95.13  10/10 
+  shared_paper     5    3/5             4.8%          16.2%     95.30     95.16   0/10 
+  koopman_old      5    3/5            42.9%          33.7%     95.30     95.17  10/10 
+  lrdrop_old       5    3/5            42.9%          34.5%     95.33     95.19   0/0  
+  shared_old       5    3/5            42.9%          38.7%     95.32     95.19   4/10 
+
+mnist / mnist_mlp / adam
+  run              n  reached  TTB step red.  TTB time red.  best acc final acc   jumps
+  plain_paper      5    5/5             0.0%           0.0%     98.15     98.00   0/0  
+  koopman_paper    5    3/5            15.8%           6.1%     98.18     98.05   0/10 
+  shared_paper     5    2/5            -7.7%        -165.7%     98.15     98.06   6/10 
+  koopman_old      5    5/5            38.9%          29.3%     98.33     98.27   0/10 
+  lrdrop_old       5    5/5            38.9%          24.0%     98.33     98.27   0/0  
+  shared_old       5    5/5            38.9%          31.5%     98.32     98.24   6/10 
+
+mnist / mnist_mlp / adamw
+  run              n  reached  TTB step red.  TTB time red.  best acc final acc   jumps
+  plain_paper      5    5/5             0.0%           0.0%     98.13     97.98   0/0  
+  koopman_paper    5    3/5            15.0%          24.8%     98.12     98.07   9/10 
+  shared_paper     5    3/5            22.2%          11.9%     98.16     98.06   3/10 
+  koopman_old      5    5/5            38.9%          24.4%     98.34     98.29   9/10 
+  lrdrop_old       5    5/5            42.1%          33.7%     98.32     98.30   0/0  
+  shared_old       5    5/5            42.1%          29.6%     98.31     98.27   2/10 

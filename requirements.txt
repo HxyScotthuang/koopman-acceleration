@@ -1,0 +1,5 @@
+torch>=2.3
+numpy
+tiktoken
+datasets          # only for exp2 data preparation
+matplotlib        # optional: plots written by the official code
