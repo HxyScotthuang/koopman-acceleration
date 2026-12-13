@@ -69,6 +69,13 @@ No experiment logic was changed. Changes made to run on this cluster (4x A10 24 
   524,288 tokens, through 16 accumulation steps), and `--eval-batches 160 --safeguard-batches 64`, because these counts
   are per rank: this keeps the validation set at 10,240 sequences and the safeguard set at 2,048 sequences, the sizes of
   the 8 x 32 design. All stage A and stage B runs use these settings.
+- **Bug fix in the official code** (`exp1_repro/src/utils.py`, `restore_optimizer_state_from_lifted_step`, used by
+  `KOOP_RESTORE=1`, i.e. the paper version): the predicted weight was reshaped to the layer's shape but the predicted
+  Adam states (`exp_avg`, `exp_avg_sq`) were left flattened. On conv layers (out, in, k, k) this made Adam's next step
+  fail (all 20 CIFAR paper-version runs crashed at the first jump). The states are now reshaped like the weight. On
+  linear layers the reshape is a no-op, so the MNIST runs and all CPU results are unaffected.
+- exp1 CIFAR ConvNet runs need more than 64 GB of host RAM (public-code version hit the limit at about 60 GB after
+  5 minutes); failed CIFAR runs were resubmitted with `--mem=128G`.
 - Note for GPU vs CPU comparisons: the official exp1 code trains with bf16 autocast on CUDA (`use_amp=True` in
   `src/train.py`); the CPU results were fp32.
 

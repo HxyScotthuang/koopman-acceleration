@@ -528,7 +528,7 @@ def restore_optimizer_state_from_lifted_step(
                     state_weight = torch.clamp(state_weight, max=v_max)
                     state_bias = torch.clamp(state_bias, max=v_max)
 
-                weight_state[state_key] = state_weight.clone()
+                weight_state[state_key] = state_weight.reshape_as(module.weight).clone()  # GPU-run fix: conv states must match the kernel shape
                 bias_state[state_key] = state_bias.clone()
 
             optimizer.state[module.weight] = weight_state
