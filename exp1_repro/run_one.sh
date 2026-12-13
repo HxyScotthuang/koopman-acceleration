@@ -24,9 +24,9 @@ else
   [ "$M" = "alexnet_cifar" ] && ARGS="$ARGS --koopman-record-layers layer0,layer1,layer2,layer3,layer4"
 fi
 EXTRA=""; [ "$MODE" = "plain" ] && EXTRA="--warmup-epochs $EP --warmup-start-record-epoch $EP"
-OUT=runs/${D}_${M}_${O}_${MODE}_${V}_s${S}
+OUT=${RUNS:-runs}/${D}_${M}_${O}_${MODE}_${V}_s${S}
 mkdir -p $OUT
-KOOP_MODE=$MODE KOOP_RESTORE=$RESTORE KOOP_SEED=$S KOOP_RIDGE=$RIDGE KOOP_BLOCK=${KOOP_BLOCK:-32} KOOP_WORKERS=${KOOP_WORKERS:-4} \
+KOOP_NOSAFEGUARD=${KOOP_NOSAFEGUARD:-0} KOOP_MODE=$MODE KOOP_RESTORE=$RESTORE KOOP_SEED=$S KOOP_RIDGE=$RIDGE KOOP_BLOCK=${KOOP_BLOCK:-32} KOOP_WORKERS=${KOOP_WORKERS:-4} \
 python -m src.train --dataset $D --model $M --optimizer $O --initial-lr 1e-3 --continue-lr $CLR --weight-decay $WD \
   $ARGS --output-dir $OUT $EXTRA > $OUT/log.txt 2>&1
 echo "done $OUT"

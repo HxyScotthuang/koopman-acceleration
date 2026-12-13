@@ -695,6 +695,9 @@ while trained_epochs < max_epochs:
         seed=seed + koopman_iteration,
         base_state_dict=current_model_state_dict,
     )
+    if os.environ.get("KOOP_NOSAFEGUARD", "0") == "1":  # added: no safeguard, always take the full horizon
+        best_step = predicted_trajectories[next(iter(predicted_trajectories))].shape[0] - 1
+        print(f"KOOP_NOSAFEGUARD=1: jump forced to the last predicted step {best_step}")
 
     comparison_model = model_class().to(device)
     comparison_model.load_state_dict(current_model_state_dict)

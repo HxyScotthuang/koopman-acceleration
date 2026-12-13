@@ -14,5 +14,5 @@ source /slurm-storage/miniconda3/etc/profile.d/conda.sh
 conda activate koop
 export PYTHONNOUSERSITE=1  # ignore packages in ~/.local
 cd "$SLURM_SUBMIT_DIR"
-LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" jobs.txt)
+LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${JOBS:-jobs.txt})
 ./run_one.sh $LINE

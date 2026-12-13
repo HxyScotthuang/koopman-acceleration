@@ -76,6 +76,12 @@ No experiment logic was changed. Changes made to run on this cluster (4x A10 24 
   linear layers the reshape is a no-op, so the MNIST runs and all CPU results are unaffected.
 - exp1 CIFAR ConvNet runs need more than 64 GB of host RAM (public-code version hit the limit at about 60 GB after
   5 minutes); failed CIFAR runs were resubmitted with `--mem=128G`.
+- **New switch `KOOP_NOSAFEGUARD=1`** (exp1, `src/train.py`): skips the validation-based choice of the jump length and
+  always jumps to the last predicted step (the code's own commented-out `best_step = T_pred` baseline). Used for the
+  divergence test, per-neuron vs shared operators without the safeguard (MNIST, paper version, 4 settings x 5 seeds):
+  `sbatch --array=1-40%4 --export=ALL,JOBS=jobs_nosg.txt,RUNS=runs_nosg,KOOP_NOSAFEGUARD=1 slurm_array.sh`, then
+  `python analyze.py runs_nosg` (the MNIST plain runs are symlinked into `runs_nosg/`). `run_one.sh` takes `RUNS` (output
+  root) and `slurm_array.sh` takes `JOBS` (job list); defaults are unchanged.
 - Note for GPU vs CPU comparisons: the official exp1 code trains with bf16 autocast on CUDA (`use_amp=True` in
   `src/train.py`); the CPU results were fp32.
 
